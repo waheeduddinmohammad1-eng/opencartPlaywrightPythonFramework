@@ -1,0 +1,33 @@
+# Python virtual environment
+venv/
+venv1/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Test reports
+allure-results/
+allure-report/
+htmlcov/
+*.html
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
