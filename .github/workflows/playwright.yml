@@ -13,29 +13,30 @@ jobs:
     name: Playwright Tests
     runs-on: ubuntu-latest
 
-    container:
-      image: mcr.microsoft.com/playwright/python:v1.66.0-noble
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+          cache: 'pip'
 
       - name: Check Python environment
         run: |
           python --version
           python -m pip --version
+          python -c "import ssl; print('SSL version:', ssl.OPENSSL_VERSION)"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
-          python -m pip show playwright
-          python -m pip show pytest
+
+      - name: Install Playwright browsers
+        run: |
+          python -m playwright install --with-deps chromium
 
       - name: Check Playwright installation
         run: |
@@ -65,7 +66,6 @@ jobs:
 
           except Exception as e:
               print("Connection Error:", str(e))
-
           PY
 
       - name: Run Pytest
