@@ -30,6 +30,38 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Check Python and Playwright versions
+        run: |
+          python --version
+          python -m playwright --version
+          pytest --version
+
+      - name: Check demo website response
+        run: |
+          python - <<'PY'
+          import urllib.request
+          import urllib.error
+
+          url = "https://tutorialsninja.com/demo/"
+
+          try:
+              response = urllib.request.urlopen(url, timeout=30)
+              body = response.read(5000).decode("utf-8", errors="ignore")
+
+              print("HTTP Status:", response.status)
+              print("Final URL:", response.url)
+              print("Response preview:")
+              print(body[:2000])
+
+          except urllib.error.HTTPError as e:
+              print("HTTP Error:", e.code)
+              print(e.read().decode("utf-8", errors="ignore")[:2000])
+
+          except Exception as e:
+              print("Connection Error:", str(e))
+
+          PY
+
       - name: Run Pytest
         run: |
           pytest -v --tb=short
